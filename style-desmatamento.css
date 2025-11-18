@@ -1,0 +1,268 @@
+/* =============================
+   VARIÁVEIS GLOBAIS (suas variáveis originais)
+   ============================= */
+
+/* 
+ :root: escopo global — define custom properties (variáveis CSS) que podem ser usadas com var(--nome)
+*/
+/*
+HTML = class -- CSS = .
+HTML = id ------CSS = #
+PSEUDO-ELEMENTO ::
+PSEUDO-CLASSE :
+*/
+:root{
+  --cor0:#ebe5c5; /* fundo claro principal */
+  --cor1:#83e1ad; /* verde suave (destaques, bordas) */
+  --cor2:#3ddc84; /* verde vibrante (botões/CTAs) */
+  --cor3:#2fa866; /* verde médio (sub-destaques) */
+  --cor4:#1a5c37; /* verde escuro (títulos) */
+  --cor5:#063d1e; /* verde muito escuro (texto principal/rodapé) */
+
+  --fonte-padrao: Arial, Verdana, Helvetica, sans-serif; /* pilha de fontes */
+  --container-padding: 1.25rem; /* padding padrão do container */
+  --max-width: 1000px; /* largura máxima do conteúdo */
+}
+
+/* =============================
+   RESET E BASE
+   ============================= */
+
+/* box-sizing: garante que padding e border sejam incluídos na largura/altura */
+*{
+  box-sizing: border-box; /* evita cálculos estranhos de largura */
+}
+
+/* html e body zerados para evitar margens/paddings padrão do navegador */
+html, body{
+  height: 100%; /* força altura total da janela */
+  margin: 0;    /* remove margem padrão */
+  padding: 0;   /* remove padding padrão */
+}
+
+/* corpo do documento */
+body{
+  background-color: var(--cor0); /* aplica a cor de fundo global */
+  font-family:var(--fonte-padrao); /* aplica a fonte global */
+  color: var(--cor5); /* cor do texto principal */
+  line-height: 1.5; /* legibilidade */
+  -webkit-font-smoothing: antialiased; /* suaviza fontes em alguns navegadores */
+}
+
+/* =============================
+   CONTAINER CENTRAL
+   ============================= */
+
+/* container que centraliza conteúdo e limita largura */
+.container{
+  max-width: var(--max-width); /* largura máxima do site */
+  margin: 0 auto;              /* centraliza horizontalmente */
+  padding: var(--container-padding); /* espaçamento interno */
+}
+
+/* =============================
+   HEADER
+   ============================= */
+
+/* header com layout em flex (logo + nav) */
+header{
+  display: flex; /* alinha elementos em linha */
+  align-items: center; /* centra verticalmente */
+  justify-content: space-between; /* espaço entre logo e nav */
+  gap: 1rem; /* espaço interno entre itens */
+  padding: calc(var(--container-padding) * 0.25) 0; /* padding vertical menor */
+
+}
+
+/* logo (marca + texto) */
+.logo{
+  display: flex; /* alinha logo e texto */
+  align-items: center; /* centraliza verticalmente */
+  gap: 0.6rem; /* espaço entre marca e texto */
+}
+
+/* quadrado com iniciais */
+.logo .mark{
+  width: 48px; /* largura fixa */
+  height: 48px; /* altura fixa */
+  border-radius: 8px; /* cantos arredondados */
+  background: linear-gradient(135deg, var(--cor2), var(--cor1)); /* gradiente usando a paleta */
+  display: flex; /* uso de flex para centralizar texto */
+  align-items: center; /* centra vertical */
+  justify-content: center; /* centra horizontal */
+  color: white; /* cor do texto na marca */
+  font-weight: 700; /* negrito */
+  box-shadow: 0 2px 6px rgba(3,18,10,0.12); /* sombra suave */
+}
+
+/* nome do site ao lado da marca */
+.site-name{
+  color: var(--cor4); /* cor escura para destaque */
+  font-weight: 700; /* negrito */
+}
+
+/* navegação do header: links em linha */
+nav a{
+  text-decoration: none; /* remove sublinhado */
+  color: var(--cor5); /* cor dos links */
+  margin-left: 0.75rem; /* espaçamento entre links */
+  font-weight: 600; /* peso do texto */
+}
+
+/* =============================
+   HERO (destaque)
+   ============================= */
+
+/* área do hero com imagem de fundo */
+.hero{
+  background: linear-gradient(180deg, rgba(0,0,0,0.03), transparent),
+              url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=60') center/cover no-repeat;
+  border-radius: 12px; /* cantos arredondados */
+  padding: 2rem; /* espaçamento interno grande para destaque */
+  margin: 0 calc(var(--container-padding) * -1) 1rem; /* estende o hero até a borda do container visualmente */
+  box-shadow: 0 6px 20px rgba(3,18,10,0.08); /* sombra suave */
+}
+
+/* camada interna do hero que cria contraste para o texto */
+.hero-inner{
+  background: linear-gradient(90deg, rgba(26,92,55,0.9), rgba(6,61,30,0.85));
+  padding: 1.5rem;
+  border-radius: 10px; /*arredondamento das bordas*/
+  max-width: 880px; /* limita a largura do texto no hero */
+  color: #f7f9f6; /* texto claro */
+}
+
+/* título do hero */
+.hero h1{
+  margin: 0 0 0.5rem 0; /* remove margem superior e adiciona inferior */
+  font-size: 1.8rem; /* tamanho do título */
+}
+
+/* parágrafo no hero */
+.hero p{
+  margin: 0 0 1rem 0; /* margem inferior para separar do botão */
+  color: #e8efe7; /* cor levemente diferente para contraste */
+}
+
+/* botão estilizado (link com aparência de botão) */
+.btn{
+  display: inline-block; /* permite padding */
+  padding: 0.6rem 1rem; /* espaço interno */
+  border-radius: 8px; /* cantos arredondados */
+  text-decoration: none; /* sem sublinhado */
+  font-weight: 700; /* texto em negrito */
+  background: var(--cor2); /* cor do botão */
+  color: var(--cor5); /* cor do texto do botão */
+  box-shadow: 0 4px 10px rgba(31,138,85,0.15); /* sombra do botão */
+}
+
+/* =============================
+   GRID PRINCIPAL (conteúdo + sidebar)
+   ============================= */
+
+/* .grid organiza o layout principal usando CSS Grid */
+.grid{
+  display: grid; /* ativa o Grid Layout */
+  grid-template-columns: 1fr; /* por padrão, 1 coluna (empilhado em mobile) */
+  gap: 1rem; /* espaço entre linhas/colunas do grid */
+  align-items: start; /* alinha o conteúdo no início verticalmente */
+}
+
+/* explicação (linha a linha) do comportamento do grid:
+   - display: grid; -> habilita o sistema de grid bidimensional.
+   - grid-template-columns: 1fr; -> uma coluna que ocupa 1 fração do espaço disponível.
+   - gap: 1rem; -> espaçamento entre os elementos filhos (horizontal e vertical).
+   Em uma media query mais abaixo, alteramos para duas colunas (2fr 1fr). */
+
+/* coluna principal (conteúdo) - somente semântica/organização */
+.content-column{
+  /* nenhuma regra especial além do fluxo padrão; conteúdo ocupa a primeira área do grid */
+}
+
+/* barra lateral (aside) - só para organização */
+.sidebar{
+  /* ocupa a segunda área do grid quando houver colunas suficientes (veja media query) */
+}
+
+/* cartões de conteúdo */
+.card{
+  background: white; /* fundo branco para contraste */
+  border-radius: 10px; /* cantos arredondados */
+  padding: 1rem; /* espaçamento interno */
+  box-shadow: 0 4px 12px rgba(3,18,10,0.06); /* sombra discreta */
+  border-left: 6px solid var(--cor1); /* borda colorida como destaque visual */
+}
+
+/* títulos dos cards */
+.card h3{
+  margin-top: 0; /* remove margem superior */
+  color: var(--cor4); /* cor escura para o título */
+}
+
+/* estatísticas (pequenos blocos dentro do sidebar) */
+.stats{
+  display: flex; /* usa flexbox para alinhar os .stat em linha por padrão */
+  gap: 0.75rem; /* espaço entre cada estatística */
+  flex-wrap: wrap; /* quebra linha se necessário (telinhas mais estreitas) */
+}
+
+/* cada bloco de estatística */
+.stat{
+  flex: 1 1 140px; /* flex-grow:1, flex-shrink:1, base 140px -> responsivo */
+  background: linear-gradient(180deg, #ffffff, #f7f6f1); /* leve gradiente */
+  padding: 0.8rem; /* padding interno */
+  border-radius: 8px; /* cantos arredondados */
+  text-align: center; /* centraliza texto */
+}
+
+/* texto forte dentro da estatística (valor) */
+.stat strong{
+  display: block; /* força quebra de linha para separar do label */
+  font-size: 1.2rem; /* tamanho maior para destaque */
+  color: var(--cor4); /* cor do valor */
+}
+
+/* cta (call to action) dentro de um card */
+.cta{
+  display: flex; /* layout em linha para texto + botão */
+  gap: 1rem; /* espaço entre elementos */
+  align-items: center; /* alinha verticalmente */
+  justify-content: space-between; /* empurra botão para a direita */
+  padding: 0.6rem; /* padding interno leve */
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(131,225,173,0.06), rgba(61,220,132,0.03)); /* fundo suave */
+}
+
+/* =============================
+   RODAPÉ
+   ============================= */
+
+footer{
+  margin-top: 1.25rem; /* espaço acima do rodapé */
+  padding: 1rem; /* espaçamento interno */
+  background: var(--cor5); /* cor escura */
+  color: #e8efe7; /* texto claro no rodapé */
+  text-align: center; /* centraliza conteúdo */
+  border-radius: 8px; /* cantos arredondados */
+    
+}
+
+/* =============================
+   RESPONSIVIDADE (media queries)
+   ============================= */
+
+/* Em telas maiores reorganizamos o grid para duas colunas:
+   - 2fr 1fr => primeira coluna fica com 2 frações do espaço, a segunda com 1 fração.
+   - isto deixa a coluna principal ~66% e sidebar ~33% do container.
+*/
+@media (min-width: 840px){
+  .grid{
+    grid-template-columns: 2fr 1fr; /* duas colunas: conteúdo maior + sidebar menor */
+  }
+}
+
+/* Ajustes para telas muito estreitas */
+@media (max-width: 420px){
+  .logo .mark{ width: 40px; height: 40px; } /* reduz marca */
+  .hero h1{ font-size: 1.4rem; } /* título menor no hero */
+}
